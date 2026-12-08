@@ -167,12 +167,12 @@ CREATE TABLE closed_deals (
 );
 """)
 
-t1 = pd.read_excel(f"{data_dir}/tabelas_completas_2023.xlsx", sheet_name="Tabela 1", skiprows=5, nrows=100, header=None, usecols=[0, 1, 2, 3])
+t1 = pd.read_excel(f"{data_dir}/brazil_municipalities_gdp_2023.xlsx", sheet_name="Tabela 1", skiprows=5, nrows=100, header=None, usecols=[0, 1, 2, 3])
 t1.columns = ["raw_city", "gdp_total_rank", "gdp_total_brl", "national_gdp_share_pct"]
 t1["gdp_total_rank"] = t1["gdp_total_rank"].astype(str).str.replace("º", "").astype(int)
 t1["gdp_total_brl"] = t1["gdp_total_brl"] * 1000
 
-t4 = pd.read_excel(f"{data_dir}/tabelas_completas_2023.xlsx", sheet_name="Tabela 4", skiprows=6, nrows=100, header=None, usecols=[0, 1, 2, 3])
+t4 = pd.read_excel(f"{data_dir}/brazil_municipalities_gdp_2023.xlsx", sheet_name="Tabela 4", skiprows=6, nrows=100, header=None, usecols=[0, 1, 2, 3])
 t4.columns = ["raw_city", "gdp_per_capita_rank", "gdp_per_capita_brl", "population"]
 t4["gdp_per_capita_rank"] = t4["gdp_per_capita_rank"].astype(str).str.replace("º", "").astype(int)
 t4["population_reference_year"] = 2022
