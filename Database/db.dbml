@@ -1,0 +1,138 @@
+Table customers {
+  customer_id varchar [pk]
+  customer_unique_id varchar
+  customer_zip_code_prefix varchar [ref: > geolocation.geolocation_zip_code_prefix]
+  customer_city varchar
+  customer_state varchar
+}
+
+Table orders {
+  order_id varchar [pk]
+  customer_id varchar [ref: > customers.customer_id]
+  order_status varchar
+  order_purchase_timestamp timestamp
+  order_approved_at timestamp
+  order_delivered_carrier_date timestamp
+  order_delivered_customer_date timestamp
+  order_estimated_delivery_date date
+}
+
+Table products {
+  product_id varchar [pk]
+  product_category_name varchar [ref: > product_category_name_translation.product_category_name]
+  product_name_length int
+  product_description_length int
+  product_photos_qty int
+  product_weight_g int
+  product_length_cm int
+  product_height_cm int
+  product_width_cm int
+}
+
+Table product_category_name_translation {
+  product_category_name varchar [pk]
+  product_category_name_english varchar
+}
+
+Table geolocation {
+  geolocation_zip_code_prefix varchar [pk]
+  municipality_id int [ref: > municipalities.municipality_id]
+  geolocation_lat float
+  geolocation_lng float
+  geolocation_city varchar
+  geolocation_state varchar
+}
+
+Table municipalities {
+  municipality_id int [pk]
+  city_name varchar
+  city_name_normalized varchar
+  state_code varchar
+}
+
+Table municipality_gdp_metrics {
+  municipality_id int [ref: > municipalities.municipality_id]
+  reference_year int
+  gdp_total_rank int
+  gdp_total_brl float
+  national_gdp_share_pct float
+  gdp_per_capita_rank int
+  gdp_per_capita_brl float
+  population int
+  population_reference_year int
+
+  indexes {
+    (municipality_id, reference_year) [pk]
+  }
+}
+
+Table order_items {
+  order_id varchar [ref: > orders.order_id]
+  order_item_id int
+  product_id varchar [ref: > products.product_id]
+  seller_id varchar [ref: > sellers.seller_id]
+  shipping_limit_date timestamp
+  price float
+  freight_value float
+
+  indexes {
+    (order_id, order_item_id) [pk]
+  }
+}
+
+Table order_payments {
+  order_id varchar [ref: > orders.order_id]
+  payment_sequential int
+  payment_type varchar
+  payment_installments int
+  payment_value float
+
+  indexes {
+    (order_id, payment_sequential) [pk]
+  }
+}
+
+Table order_reviews {
+  review_id varchar
+  order_id varchar [ref: > orders.order_id]
+  review_score int
+  review_comment_title varchar
+  review_comment_message varchar
+  review_creation_date date
+  review_answer_timestamp timestamp
+
+  indexes {
+    (review_id, order_id) [pk]
+  }
+}
+
+Table sellers {
+  seller_id varchar [pk]
+  seller_zip_code_prefix varchar [ref: > geolocation.geolocation_zip_code_prefix]
+  seller_city varchar
+  seller_state varchar
+}
+
+Table marketing_qualified_leads {
+  mql_id varchar [pk]
+  first_contact_date date
+  landing_page_id varchar
+  origin varchar
+}
+
+Table closed_deals {
+  mql_id varchar [pk, ref: - marketing_qualified_leads.mql_id]
+  seller_id varchar [ref: > sellers.seller_id]
+  sdr_id varchar
+  sr_id varchar
+  won_date timestamp
+  business_segment varchar
+  lead_type varchar
+  lead_behaviour_profile varchar
+  has_company bool
+  has_gtin bool
+  average_stock varchar
+  business_type varchar
+  declared_product_catalog_size int
+  declared_monthly_revenue float
+}
